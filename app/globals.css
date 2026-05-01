@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * memreel — brand tokens
+ * Reverent before clever. Restraint before novelty.
+ *
+ * Palette: deep indigo + warm gold + cream.
+ * Pet flows shift toward a warmer cream-forward variant.
+ * Memorial flows lean indigo-deep with gold restraint.
+ */
+
+@theme {
+  /* Core palette */
+  --color-ink: #0e0e14;
+  --color-indigo-deep: #1a1b3a;
+  --color-indigo-mid: #2a2c5a;
+  --color-indigo-soft: #4a4d80;
+  --color-gold-warm: #c9a961;
+  --color-gold-soft: #d9be84;
+  --color-cream: #f5f0e8;
+  --color-cream-warm: #faf3e6;
+  --color-stone: #8a8478;
+  --color-mist: #e8e3d8;
+
+  /* Semantic surfaces */
+  --color-bg: var(--color-cream);
+  --color-bg-elevated: #ffffff;
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-stone);
+  --color-accent: var(--color-gold-warm);
+  --color-on-accent: var(--color-ink);
+  --color-memorial: var(--color-indigo-deep);
+  --color-on-memorial: var(--color-cream);
+
+  /* Typography — set in app/layout.tsx via next/font */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion — restraint over flourish */
+  --ease-reverent: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-quiet: 600ms;
+  --duration-still: 900ms;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+
+  /* Shadows — soft, never punchy */
+  --shadow-soft: 0 1px 2px rgba(14, 14, 20, 0.04), 0 8px 24px rgba(14, 14, 20, 0.06);
+  --shadow-elevated: 0 1px 2px rgba(14, 14, 20, 0.06), 0 16px 40px rgba(14, 14, 20, 0.10);
+}
+
+/* Base reset / page chrome */
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+/* Display type defaults */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02";
+  letter-spacing: -0.01em;
+}
+
+/* Reduced motion — respect always */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Memorial-flow page surface — used on /tribute and the upload flow */
+.surface-memorial {
+  background: var(--color-memorial);
+  color: var(--color-on-memorial);
+}
+
+.surface-memorial a { color: var(--color-gold-soft); }
+.surface-memorial a:hover { color: var(--color-gold-warm); }
+
+/* Pet-flow surface — warmer, lighter */
+.surface-pet {
+  background: var(--color-cream-warm);
+  color: var(--color-ink);
+}
+
+/* Quiet focus rings — accessible without being loud */
+:focus-visible {
+  outline: 2px solid var(--color-gold-warm);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}

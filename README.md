@@ -35,6 +35,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for milestone exit criteria.
 - [`docs/PRD.md`](docs/PRD.md) — vision · personas · features · pricing · metrics · OOS · product risks
 - [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) — architecture · data model · security · pipeline · env vars · engineering risks
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — milestones · decision log · risk register · OOS log
+- [`docs/SETUP.md`](docs/SETUP.md) — local dev · Firebase project · Vercel + `memreel.ai` domain
 
 > These docs are the single source of truth for the build. Decisions land here, not in chat scrollback.
 
@@ -68,7 +69,7 @@ cp .env.example .env.local      # fill in Firebase + (later) Stripe / Gemini / e
 pnpm dev                         # http://localhost:3000
 ```
 
-Detailed setup, env vars, and Firebase project bootstrap live in [`docs/BLUEPRINT.md § 13`](docs/BLUEPRINT.md).
+Marketing surface renders without env vars — auth degrades gracefully until Firebase is wired. Full step-by-step in [`docs/SETUP.md`](docs/SETUP.md).
 
 ---
 
